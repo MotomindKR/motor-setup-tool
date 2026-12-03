@@ -28,7 +28,7 @@
     "electron-builder": "^26.18.0",
     "fflate": "0.8.3",
     "js-yaml": "^5.5.0",
-    "lucide-react": "^1.78.0",
+    "lucide-react": "^1.84.0",
     "png2icons": "^2.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
