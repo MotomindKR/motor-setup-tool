@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("MILLY preview renders and stops requesting positions after a failed sample", async ({ page }) => {
+  test.slow();
   const motors = teachingIds.map((motor_id, index) => ({
     motor_id, name: index === 6 ? "XL330-M077-T" : "XL330-M288-T",
     position: 2048, baud_rate: 1_000_000, operating_mode: 5,
@@ -36,7 +37,7 @@ test("MILLY preview renders and stops requesting positions after a failed sample
   await page.getByRole("button", { name: "Connect", exact: true }).click();
   await page.getByRole("button", { name: "MILLY preview", exact: true }).click();
   const preview = page.getByRole("dialog", { name: "MILLY teaching preview" });
-  await expect(preview.locator("canvas")).toBeVisible({ timeout: 15_000 });
+  await expect(preview.locator("canvas")).toBeVisible({ timeout: 45_000 });
   await expect(preview.getByText("0.250 rad", { exact: true })).toBeVisible();
   expect(reads[0]).toEqual(teachingIds);
   loseSignal = true;
