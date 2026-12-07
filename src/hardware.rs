@@ -861,39 +861,32 @@ impl CanInterface {
 pub fn available_interfaces() -> Result<Vec<CanInterface>> {
     use neli::{
         consts::{
-            nl::{NlmF, NlmFFlags},
-            rtnl::{Arphrd, IffFlags, Ifla, IflaInfo, RtAddrFamily, Rtm},
+            nl::NlmF,
+            rtnl::{Arphrd, Ifla, IflaInfo, RtAddrFamily, Rtm},
             socket::NlFamily,
         },
-        nl::{NlPayload, Nlmsghdr},
-        rtnl::Ifinfomsg,
-        socket::NlSocketHandle,
-        types::RtBuffer,
+        nl::NlPayload,
+        router::synchronous::NlRouter,
+        rtnl::{Ifinfomsg, IfinfomsgBuilder},
+        utils::Groups,
     };
-    let mut socket = NlSocketHandle::connect(NlFamily::Route, None, &[])?;
-    let request = Ifinfomsg::new(
-        RtAddrFamily::Unspecified,
-        Arphrd::None,
-        0,
-        IffFlags::empty(),
-        IffFlags::empty(),
-        RtBuffer::new(),
-    );
-    socket.send(Nlmsghdr::new(
-        None,
+    let (router, _) = NlRouter::connect(NlFamily::Route, None, Groups::empty())?;
+    let request = IfinfomsgBuilder::default()
+        .ifi_family(RtAddrFamily::Unspecified)
+        .ifi_type(Arphrd::None)
+        .build()?;
+    let responses = router.send::<_, _, Rtm, Ifinfomsg>(
         Rtm::Getlink,
-        NlmFFlags::new(&[NlmF::Request, NlmF::Dump]),
-        None,
-        None,
+        NlmF::DUMP,
         NlPayload::Payload(request),
-    ))?;
+    )?;
     let mut interfaces = Vec::new();
-    for message in socket.iter::<Rtm, Ifinfomsg>(false) {
+    for message in responses {
         let message = message?;
-        let NlPayload::Payload(link) = message.nl_payload else {
+        let Some(link) = message.get_payload() else {
             continue;
         };
-        let mut attrs = link.rtattrs.get_attr_handle();
+        let attrs = link.rtattrs().get_attr_handle();
         let Ok(info) = attrs.get_nested_attributes::<IflaInfo>(Ifla::Linkinfo) else {
             continue;
         };
@@ -904,7 +897,7 @@ pub fn available_interfaces() -> Result<Vec<CanInterface>> {
             continue;
         }
         let name = attrs.get_attr_payload_as_with_len::<String>(Ifla::Ifname)?;
-        let details = socketcan::CanInterface::open_iface(link.ifi_index as u32)
+        let details = socketcan::CanInterface::open_iface(*link.ifi_index() as u32)
             .details()
             .with_context(|| format!("Read CAN controller {name}"))?;
         if let Some(interface) = controller_interface(name, details) {
