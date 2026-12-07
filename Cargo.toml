@@ -14,7 +14,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 gsusbio = { version = "=0.1.0", default-features = false, features = ["blocking", "tokio"] }
 tokio = { version = "1", features = ["rt", "sync", "time"] }
-nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+nalgebra = { version = "0.35", default-features = false, features = ["std"] }
 dirs = "7"
 clap = { version = "4.6", features = ["derive"] }
 ctrlc = { version = "3.5", features = ["termination"] }
