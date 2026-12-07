@@ -725,9 +725,9 @@ dependencies = [
 
 [[package]]
 name = "mujoco-rs"
-version = "7.1.0+mj-3.17.0"
+version = "7.2.0+mj-3.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "123f623e57c5b996d787e657bc124ef34d5405bc6546560c4b6ad3953974c8bf"
+checksum = "8985b4686324f438798f90c9ae091d651125d8944067a3b313782e398b24e1c9"
 dependencies = [
  "bytemuck",
  "flate2",

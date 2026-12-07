@@ -6,6 +6,9 @@ rust-version = "1.95"
 description = "Motomind motor calibration and setup tool for RobStride motors"
 repository = "https://github.com/MotomindKR/motor-setup-tool"
 
+[workspace.dependencies]
+mujoco-rs = "=7.2.0"
+
 [dependencies]
 anyhow = "1"
 sha2 = "0.11"
@@ -21,15 +24,14 @@ ctrlc = { version = "3.5", features = ["termination"] }
 tempfile = { version = "3", default-features = false }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-mujoco-rs = { version = "=7.1.0", features = ["auto-download-mujoco"] }
 socketcan = { version = "4.0", default-features = false, features = ["netlink"] }
 neli = "0.7.5"
 
-[target.'cfg(target_os = "windows")'.dependencies]
-mujoco-rs = { version = "=7.1.0", features = ["auto-download-mujoco"] }
+[target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
+mujoco-rs = { workspace = true, features = ["auto-download-mujoco"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-mujoco-rs = "=7.1.0"
+mujoco-rs.workspace = true
 
 [profile.release]
 lto = "thin"
