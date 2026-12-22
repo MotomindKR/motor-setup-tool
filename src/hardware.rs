@@ -50,6 +50,8 @@ pub struct Bus {
     _lock: std::fs::File,
     socket: BusSocket,
     config: Config,
+    #[cfg(windows)]
+    _priority: crate::priority::HighPriority,
 }
 
 #[derive(Serialize)]
@@ -382,6 +384,9 @@ impl Bus {
             _lock: lock,
             socket,
             config: config.clone(),
+            #[cfg(windows)]
+            _priority: crate::priority::HighPriority::raise()
+                .context("Raise process priority for motor control")?,
         })
     }
     pub(crate) fn send(&self, f: WireFrame) -> Result<()> {
@@ -1323,7 +1328,7 @@ pub fn acquire(
                         let late = now.duration_since(next);
                         ensure!(
                             late < Duration::from_millis(25),
-                            "Control loop missed its 25 ms safety deadline by {:.1} ms ({name}, command {}, interface {})",
+                            "Control loop ran {:.1} ms late; the safety limit is 25 ms ({name}, command {}, interface {})",
                             late.as_secs_f64() * 1000.,
                             trace.commands.len(),
                             c.interface
