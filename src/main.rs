@@ -11,6 +11,8 @@ mod hardware;
 mod manual;
 mod paths;
 mod pipeline;
+#[cfg(windows)]
+mod priority;
 mod protocol;
 mod registers;
 mod stationary;
