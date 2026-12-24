@@ -31,7 +31,7 @@ neli = "0.7.5"
 mujoco-rs = { workspace = true, features = ["auto-download-mujoco"] }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_System_Threading"] }
+windows-sys = { version = "0.101", features = ["Win32_System_Threading"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 mujoco-rs.workspace = true
