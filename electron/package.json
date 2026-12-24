@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "electron-updater": "6.8.11",
-    "i18next": "^27.2.15",
+    "i18next": "^27.2.16",
     "yazl": "3.3.1"
   }
 }
