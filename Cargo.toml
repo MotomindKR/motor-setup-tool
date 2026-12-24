@@ -7,7 +7,7 @@ description = "Motomind motor calibration and setup tool for RobStride motors"
 repository = "https://github.com/MotomindKR/motor-setup-tool"
 
 [workspace.dependencies]
-mujoco-rs = "=7.2.0"
+mujoco-rs = "=7.2.1"
 
 [dependencies]
 anyhow = "1"
